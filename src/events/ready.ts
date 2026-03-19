@@ -1,6 +1,7 @@
 import { Client, TextChannel } from 'discord.js';
 import cron from 'node-cron';
 import { CONFIG } from '../config';
+import { ReportService } from '../utils/reportService';
 
 /**
  * 봇 준비 이벤트 핸들러
@@ -29,4 +30,12 @@ export const handleReady = (client: Client) => {
 
   console.log('📅 Heartbeat scheduler started (Every 1 minute).');
   */
+
+  // 4. 주간 커뮤니티 보고서 스케줄링 (매주 월요일 오전 9시)
+  cron.schedule('0 9 * * 1', async () => {
+    console.log('🕒 Starting weekly community report generation...');
+    await ReportService.generateAndSendReport(client);
+  });
+
+  console.log('📅 Weekly report scheduler started (Every Monday at 9:00 AM).');
 };

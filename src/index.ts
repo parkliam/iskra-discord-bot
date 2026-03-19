@@ -3,6 +3,7 @@ import { CONFIG } from './config';
 import { handleReady } from './events/ready';
 import { handleMessageCreate } from './events/messageCreate';
 import { handleInteractionCreate } from './events/interactionCreate';
+import { handleGuildMemberAdd } from './events/guildMemberAdd';
 
 /**
  * 봇 엔트리 포인트
@@ -21,6 +22,7 @@ const client = new Client({
 client.once(Events.ClientReady, () => handleReady(client));
 client.on(Events.MessageCreate, (message) => handleMessageCreate(message));
 client.on(Events.InteractionCreate, (interaction) => handleInteractionCreate(interaction));
+client.on(Events.GuildMemberAdd, (member) => handleGuildMemberAdd(member));
 
 // 예외 처리
 process.on('unhandledRejection', (error) => {

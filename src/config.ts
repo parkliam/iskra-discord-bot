@@ -9,6 +9,7 @@ export const CONFIG = {
   DISCORD_TOKEN: process.env.DISCORD_TOKEN || '',
   ANNOUNCEMENT_CHANNEL_ID: process.env.ANNOUNCEMENT_CHANNEL_ID || '',
   TICKET_CATEGORY_ID: process.env.TICKET_CATEGORY_ID || '',
+  REPORT_RECIPIENT_ID: process.env.REPORT_RECIPIENT_ID || '',
 };
 
 // 필수 환경변수 누락 시 프로세스 종료
